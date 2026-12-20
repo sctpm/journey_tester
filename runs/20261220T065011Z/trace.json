@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "started": "2026-12-20T06:50:11.500326+00:00",
+    "model": "gemma4:31b",
+    "provider": "ollama",
+    "review_provider": "ollama",
+    "bundle": "com.uptick.newsreader.NewsReader",
+    "spec": "Start on Headlines with World selected. Choose a different category, check the updated feed, and open one resulting article. Verify the article title or URL in Safari.",
+    "status": "model finished",
+    "review_model": "inkling-2-mini:latest",
+    "review_status": "complete",
+    "planner_model": "ollama/qwen3.8:27b",
+    "limitations": "One category selection and one article handoff at most. No search, language filters, restart persistence, request timing, or exhaustive coverage.",
+    "scenario": "filter_article",
+    "journey_name": "Filter by category and open an article",
+    "session": {
+      "title": "Filter by Category and Open Article",
+      "objective": "Start on Headlines with World selected, choose a different category, verify the updated feed, and open one resulting article in Safari to confirm the title or URL.",
+      "evidence": "The category selection changes the feed content, and the selected article opens in Safari displaying a valid title or URL corresponding to the new category."
+    },
+    "video_status": "recorded",
+    "review": {
+      "status": "complete",
+      "model": "inkling-2-mini:latest",
+      "provider": "ollama",
+      "evidence_scope": "Accessibility snapshots and recorded actions only; no screenshots or video were sent to reviewer.",
+      "summary": "Session switched from World to Business, showed a changed feed, and opened a Business article in Safari; article title is visible but URL is not shown.",
+      "assessments": [
+        {
+          "expectation": "Start on Headlines with World selected",
+          "observed": "Headlines tab shows Category filter val=\"World\" and feed with World-like headlines.",
+          "verdict": "supported",
+          "evidence_step": 0,
+          "evidence_quote": "Button \"Category, Category filter\" val=\"World\"",
+          "citation_verified": true,
+          "rationale": "Initial snapshot explicitly shows World selected on Headlines."
+        },
+        {
+          "expectation": "Choose a different category and verify updated feed",
+          "observed": "After tapping Business, filter val changes to \"Business\" and feed headlines change to UofT/Monash/SpaceX/Bank of Maharashtra items.",
+          "verdict": "supported",
+          "evidence_step": 2,
+          "evidence_quote": "Button \"Category, Category filter\" val=\"Business\"",
+          "citation_verified": true,
+          "rationale": "Category control and list contents both reflect the new Business filter."
+        },
+        {
+          "expectation": "Open one resulting article and verify title or URL in Safari",
+          "observed": "Safari foreground shows article page with focused title \"UofT tells staff to prepare to work offline if there's a cyberattack\"; no URL bar is visible.",
+          "verdict": "supported",
+          "evidence_step": 3,
+          "evidence_quote": "Other \"UofT tells staff to prepare to work offline if there's a cyberattack\" (0,0 402x3212) [focused]",
+          "citation_verified": true,
+          "rationale": "Article title is visibly rendered in Safari; URL is not shown, but title verification is satisfied."
+        }
+      ],
+      "model_response": {
+        "summary": "Session switched from World to Business, showed a changed feed, and opened a Business article in Safari; article title is visible but URL is not shown.",
+        "assessments": [
+          {
+            "expectation": "Start on Headlines with World selected",
+            "observed": "Headlines tab shows Category filter val=\"World\" and feed with World-like headlines.",
+            "verdict": "supported",
+            "evidence_step": 0,
+            "evidence_quote": "Button \"Category, Category filter\" val=\"World\"",
+            "rationale": "Initial snapshot explicitly shows World selected on Headlines."
+          },
+          {
+            "expectation": "Choose a different category and verify updated feed",
+            "observed": "After tapping Business, filter val changes to \"Business\" and feed headlines change to UofT/Monash/SpaceX/Bank of Maharashtra items.",
+            "verdict": "supported",
+            "evidence_step": 2,
+            "evidence_quote": "Button \"Category, Category filter\" val=\"Business\"",
+            "rationale": "Category control and list contents both reflect the new Business filter."
+          },
+          {
+            "expectation": "Open one resulting article and verify title or URL in Safari",
+            "observed": "Safari foreground shows article page with focused title \"UofT tells staff to prepare to work offline if there's a cyberattack\"; no URL bar is visible.",
+            "verdict": "supported",
+            "evidence_step": 3,
+            "evidence_quote": "Other \"UofT tells staff to prepare to work offline if there's a cyberattack\" (0,0 402x3212) [focused]",
+            "rationale": "Article title is visibly rendered in Safari; URL is not shown, but title verification is satisfied."
+          }
+        ]
+      },
+      "model_seconds": 40.56
+    }
+  },
+  "steps": [
+    {
+      "step": 0,
+      "action": "tap",
+      "ref": "@e8",
+      "reason": "Start on Headlines with World selected; need to change the category as per specification.",
+      "observation": "Currently on Headlines tab with 'World' category selected.",
+      "assessment": {
+        "expected": "Category filter menu to open",
+        "observed": "World category is selected",
+        "verdict": "supported",
+        "evidence": "Button \"Category, Category filter\" val=\"World\""
+      },
+      "model_response": {
+        "action": "tap",
+        "ref": "@e8",
+        "reason": "Start on Headlines with World selected; need to change the category as per specification.",
+        "observation": "Currently on Headlines tab with 'World' category selected.",
+        "assessment": {
+          "expected": "Category filter menu to open",
+          "observed": "World category is selected",
+          "verdict": "supported",
+          "evidence": "Button \"Category, Category filter\" val=\"World\""
+        }
+      },
+      "model_seconds": 31.95,
+      "executed_ref": "@e9",
+      "control_type": "category_menu",
+      "execution": "tap sent; check the next observation for its effect"
+    },
+    {
+      "step": 1,
+      "action": "tap",
+      "ref": "@e10",
+      "reason": "Change category from World to Business as per specification.",
+      "observation": "Category filter menu is open; World is currently selected.",
+      "assessment": {
+        "expected": "Business category to be selected",
+        "observed": "Business button is available",
+        "verdict": "supported",
+        "evidence": "Button \"Business\""
+      },
+      "model_response": {
+        "action": "tap",
+        "ref": "@e10",
+        "reason": "Change category from World to Business as per specification.",
+        "observation": "Category filter menu is open; World is currently selected.",
+        "assessment": {
+          "expected": "Business category to be selected",
+          "observed": "Business button is available",
+          "verdict": "supported",
+          "evidence": "Button \"Business\""
+        }
+      },
+      "model_seconds": 15.51,
+      "executed_ref": "@e10",
+      "control_type": "category_choice",
+      "execution": "tap sent; check the next observation for its effect"
+    },
+    {
+      "step": 2,
+      "action": "tap",
+      "ref": "@e15",
+      "reason": "Category changed to Business; now opening an article to verify in Safari as per specification.",
+      "observation": "Headlines feed updated to Business category. Article 'UofT tells staff to prepare to work offline...' is visible.",
+      "assessment": {
+        "expected": "Article to open in Safari",
+        "observed": "Article row is visible and tappable",
+        "verdict": "supported",
+        "evidence": "Button \"UofT tells staff to prepare to work offline if there's a cyberattack, CP24, Dec ...\""
+      },
+      "model_response": {
+        "action": "tap",
+        "ref": "@e15",
+        "reason": "Category changed to Business; now opening an article to verify in Safari as per specification.",
+        "observation": "Headlines feed updated to Business category. Article 'UofT tells staff to prepare to work offline...' is visible.",
+        "assessment": {
+          "expected": "Article to open in Safari",
+          "observed": "Article row is visible and tappable",
+          "verdict": "supported",
+          "evidence": "Button \"UofT tells staff to prepare to work offline if there's a cyberattack, CP24, Dec ...\""
+        }
+      },
+      "model_seconds": 31.03,
+      "executed_ref": "@e15",
+      "control_type": "article",
+      "browser_handoff": "session: com.apple.mobilesafari (foreground)",
+      "execution": "tap sent; check the next observation for its effect"
+    },
+    {
+      "step": 3,
+      "action": "finish",
+      "ref": "",
+      "reason": "The article has successfully opened in Safari, and the title 'U of T instructs staff to prepare to work offline in event of cyberattack within...' is visible, matching the selected article from the Business category feed.",
+      "observation": "Safari is in the foreground displaying the article title 'U of T instructs staff to prepare to work offline in event of cyberattack within...'",
+      "assessment": {
+        "expected": "The article title or URL in Safari should correspond to the selected article from the updated category feed.",
+        "observed": "The page title 'U of T instructs staff to prepare to work offline in event of cyberattack within...' is visible in the WebView.",
+        "verdict": "supported",
+        "evidence": "StaticText \"U of T instructs staff to prepare to work offline in event o...\""
+      },
+      "model_response": {
+        "action": "finish",
+        "reason": "The article has successfully opened in Safari, and the title 'U of T instructs staff to prepare to work offline in event of cyberattack within...' is visible, matching the selected article from the Business category feed.",
+        "observation": "Safari is in the foreground displaying the article title 'U of T instructs staff to prepare to work offline in event of cyberattack within...'",
+        "assessment": {
+          "expected": "The article title or URL in Safari should correspond to the selected article from the updated category feed.",
+          "observed": "The page title 'U of T instructs staff to prepare to work offline in event of cyberattack within...' is visible in the WebView.",
+          "verdict": "supported",
+          "evidence": "StaticText \"U of T instructs staff to prepare to work offline in event o...\""
+        }
+      },
+      "model_seconds": 70.46
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "model": "inkling-2-mini:latest",
+  "provider": "ollama",
+  "evidence_scope": "Accessibility snapshots and recorded actions only; no screenshots or video were sent to reviewer.",
+  "summary": "The session stars an unstarred headline, confirms it appears in Starred, then unstars it and confirms it disappears. The full save/remove flow is visually supported by the snapshots.",
+  "assessments": [
+    {
+      "expectation": "Star an unstarred headline",
+      "observed": "Step 0 star button \"Star article\" becomes \"Unstar article\" with star.fill in step 1.",
+      "verdict": "supported",
+      "evidence_step": 1,
+      "evidence_quote": "@e20 Button \"Unstar article\" id=star.fill (360,293 24x23) [selected]",
+      "citation_verified": true,
+      "rationale": "The tapped star icon changes to filled/unstar state, matching the expected starred evidence."
+    },
+    {
+      "expectation": "Same article appears in Starred",
+      "observed": "Step 2 Starred tab lists \"President Condemns Enemies’ Crimes...\" with an Unstar button.",
+      "verdict": "supported",
+      "evidence_step": 2,
+      "evidence_quote": "@e27 Button \"President Condemns Enemies’ Crimes, Its Attempts to Blame Iran for Insecurity, T...\"",
+      "citation_verified": true,
+      "rationale": "The same headline is visible in the Starred tab after starring."
+    },
+    {
+      "expectation": "Remove it and verify it disappears",
+      "observed": "Step 3 Starred tab no longer lists the President Condemns headline; only three other articles remain.",
+      "verdict": "supported",
+      "evidence_step": 3,
+      "evidence_quote": "@e19 Cell (0,391 402x112)",
+      "citation_verified": true,
+      "rationale": "The previously starred article is absent from the Starred list after the unstar tap."
+    }
+  ],
+  "model_response": {
+    "summary": "The session stars an unstarred headline, confirms it appears in Starred, then unstars it and confirms it disappears. The full save/remove flow is visually supported by the snapshots.",
+    "assessments": [
+      {
+        "expectation": "Star an unstarred headline",
+        "observed": "Step 0 star button \"Star article\" becomes \"Unstar article\" with star.fill in step 1.",
+        "verdict": "supported",
+        "evidence_step": 1,
+        "evidence_quote": "@e20 Button \"Unstar article\" id=star.fill (360,293 24x23) [selected]",
+        "rationale": "The tapped star icon changes to filled/unstar state, matching the expected starred evidence."
+      },
+      {
+        "expectation": "Same article appears in Starred",
+        "observed": "Step 2 Starred tab lists \"President Condemns Enemies’ Crimes...\" with an Unstar button.",
+        "verdict": "supported",
+        "evidence_step": 2,
+        "evidence_quote": "@e27 Button \"President Condemns Enemies’ Crimes, Its Attempts to Blame Iran for Insecurity, T...\"",
+        "rationale": "The same headline is visible in the Starred tab after starring."
+      },
+      {
+        "expectation": "Remove it and verify it disappears",
+        "observed": "Step 3 Starred tab no longer lists the President Condemns headline; only three other articles remain.",
+        "verdict": "supported",
+        "evidence_step": 3,
+        "evidence_quote": "@e19 Cell (0,391 402x112)",
+        "rationale": "The previously starred article is absent from the Starred list after the unstar tap."
+      }
+    ]
+  },
+  "model_seconds": 32.85
+}

@@ -1,0 +1,35 @@
+snapshot gen=41 app=com.uptick.newsreader.NewsReader screen=402x874
+@e1 Application "NewsReader" (0,0 402x874)
+  @e2 Other "Starred articles tab" (0,0 402x874)
+    @e3 NavigationBar id=Starred (0,62 402x106)
+      @e4 StaticText "Starred" (16,120 118x41)
+    CollectionView (0,0 402x874)
+      @e5 Cell (0,168 402x112)
+        @e6 Button "WhatsApp Gives Android Users New Ways To Welcome 2027 With Festive Chat Themes, ..." (0,168 402x112) [selected]
+          @e7 StaticText "WhatsApp Gives Android Users New Ways To Welcome 2027 With Festive Chat Themes, ..." (118,187 201x74)
+            @e8 StaticText "WhatsApp Gives Android Users New Ways To Welcome 2027 With Festive Chat Themes" (118,187 201x38)
+            @e9 StaticText "Tech Build Africa" (118,229 95x14)
+            @e10 StaticText "Dec 18, 2026 at 3:17 AM" (118,247 127x13)
+          @e11 Button "Unstar article" id=star.fill (360,189 24x23) [selected]
+      @e12 Cell (0,280 402x112)
+        @e13 Button "2026 in Review: How Dangote Refinery’s ₦65.87 Trillion Listing Transformed Niger..." (0,280 402x112) [selected]
+          @e14 StaticText "2026 in Review: How Dangote Refinery’s ₦65.87 Trillion Listing Transformed Niger..." (118,299 204x74)
+            @e15 StaticText "2026 in Review: How Dangote Refinery’s ₦65.87 Trillion Listing Transformed Niger..." (118,299 204x38)
+            @e16 StaticText "Legit.ng" (118,341 46x14)
+            @e17 StaticText "Dec 18, 2026 at 8:53 PM" (118,359 129x13)
+          @e18 Button "Unstar article" id=star.fill (360,301 24x23) [selected]
+      @e19 Cell (0,391 402x112)
+        @e20 Button "Scientists Spot Mysterious High-Speed Object Racing Past Space Telescope Far Fro..." (0,391 402x112) [selected]
+          @e21 StaticText "Scientists Spot Mysterious High-Speed Object Racing Past Space Telescope Far Fro..." (118,410 203x74)
+            @e22 StaticText "Scientists Spot Mysterious High-Speed Object Racing Past Space Telescope Far Fro..." (118,410 203x38)
+            @e23 StaticText "News.by" (118,452 49x14)
+            @e24 StaticText "Dec 20, 2026 at 2:41 AM" (118,471 129x13)
+          @e25 Button "Unstar article" id=star.fill (360,412 24x23) [selected]
+      @e26 Other "Vertical scroll bar, 1 page" val="0%" (369,116 30x675)
+      @e27 Other "Vertical scroll bar, 1 page" val="0%" (369,116 30x675)
+    @e28 Toolbar "Toolbar" (0,0 402x874)
+  @e29 TabBar "Tab Bar" (0,791 402x83)
+    @e30 Button "Headlines" id=newspaper (111,795 94x54)
+      @e31 Image "Newspaper, filled" id=newspaper.fill (142,801 32x29)
+    @e32 Button "Starred" id=star.fill (197,795 94x54) [selected]
+      @e33 Image "favorite" id=star.fill (229,800 30x28)

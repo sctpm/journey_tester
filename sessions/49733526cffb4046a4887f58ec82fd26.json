@@ -1,0 +1,14 @@
+{
+  "id": "49733526cffb4046a4887f58ec82fd26",
+  "created": "2026-12-18T04:52:26.213177+00:00",
+  "updated": "2026-12-18T04:52:26.213177+00:00",
+  "spec": "News Reader displays GNews top headlines. A category picker filters the feed and defaults to world. A language picker defaults to en. Selecting an article opens its URL in a web browser. A star saves articles locally. Search requires at least three characters and requests should be debounced by at least 300 ms.",
+  "user_objective": "Explore changing the headline category and opening one resulting article in a browser.",
+  "session": {
+    "title": "Category Filter and Browser Handoff",
+    "objective": "Verify that selecting a non-default category updates the headline feed and that tapping an article successfully hands off to the web browser.",
+    "evidence": "Accessibility snapshots showing category selection state, screenshots of updated feed, and video capturing the browser launch."
+  },
+  "planner_model": "qwen3.8:27b",
+  "scenario": "filter_article"
+}

@@ -1,0 +1,15 @@
+{
+  "journey_name": "Switch language and return to English",
+  "id": "0eb36b4d15b14ab4bcfe343862bb9a31",
+  "created": "2026-12-18T21:41:20.939567+00:00",
+  "updated": "2026-12-18T21:52:12.112561+00:00",
+  "spec": "Start on Headlines with EN selected. Switch to a non-English language and check each visible headline is in the selected languauge. Switch back to EN and check each visible headline again is in English",
+  "user_objective": "",
+  "session": {
+    "title": "Switch language and return to English",
+    "objective": "Start on EN. Select the non-English language requested in the specification (FR if unspecified), inspect the visible headlines, then return to EN and inspect them again.",
+    "evidence": "Capture the selected language and each visible headline after both switches. Flag possible mismatches and mark missing or ambiguous evidence unverified."
+  },
+  "planner_model": "gemma4:31b",
+  "scenario": "language"
+}

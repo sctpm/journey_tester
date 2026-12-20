@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+plans/
+runs/*
+!runs/20261220T053315Z/
+!runs/20261220T060530Z/
+!runs/20261220T065011Z/
+sessions/*
+!sessions/6584a6addba54c0bbeba1783278064ea.json
+!sessions/49733526cffb4046a4887f58ec82fd26.json
+!sessions/0eb36b4d15b14ab4bcfe343862bb9a31.json

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exploratory Tester</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#18304a;background:#f5f7fb}*{box-sizing:border-box}body{margin:0}header{background:#112b43;color:white;padding:26px max(28px,calc((100vw - 1120px)/2))}header small{letter-spacing:.13em;font-weight:700;color:#8ce0d2}header h1{font-size:26px;margin:8px 0 4px}header p{margin:0;color:#c9d8e5;font-size:14px}main{max-width:1120px;margin:30px auto;padding:0 24px}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:20px}.panel{background:white;border:1px solid #e1e7ef;border-radius:14px;padding:26px;margin-bottom:18px;box-shadow:0 4px 16px #162f470a}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.1em;color:#258478;font-weight:750}h2{font-size:20px;margin:8px 0 8px}h3{font-size:16px;margin:0 0 8px}p{line-height:1.5;color:#52667b;font-size:14px}.hint{font-size:13px;color:#60748a}label{display:block;font-size:13px;font-weight:650;margin:18px 0 7px}textarea,input[type=text]{width:100%;border:1px solid #c9d5e2;border-radius:8px;padding:12px;font:inherit;color:#173149;background:#fff}textarea{min-height:210px;resize:vertical}button,.button{border:0;border-radius:8px;background:#147a70;color:white;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;display:inline-block;text-decoration:none}button:hover{background:#0e635a}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e8f0f3;color:#244a56}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.row label{margin:0}.session{border:1px solid #dbe5eb;border-radius:10px;padding:14px;margin-top:12px;display:flex;gap:10px;cursor:pointer}.session:has(input:checked){border-color:#16887b;background:#f1fbf9}.session input{margin-top:4px}.session strong{display:block;color:#18304a}.session p{margin:5px 0}.notice{background:#eff8f6;border-left:3px solid #258f7e;padding:12px;border-radius:5px}.warning{background:#fff8e8;border-left:3px solid #c28c22;padding:12px;border-radius:5px}.status{white-space:pre-wrap;font:13px/1.6 ui-monospace,monospace;background:#f4f7fa;padding:12px;border-radius:8px;max-height:240px;overflow:auto}.hidden{display:none}.error{color:#a82d2d}.side-link{display:block;color:#15776c;font-weight:700;text-decoration:none;padding:8px 0}@media(max-width:760px){.layout{grid-template-columns:1fr}header{padding:24px}main{padding:0 16px}.panel{padding:20px}}
+select{width:100%;border:1px solid #c9d5e2;border-radius:8px;padding:10px;background:white;color:#18304a;font:inherit}
+fieldset{border:1px solid #d6e2e8;border-radius:8px;margin:16px 0;padding:8px 12px}legend{font-weight:650}fieldset label{margin-top:6px}
+#session-banner{position:sticky;top:0;z-index:2;background:#e6f4f1;border-bottom:1px solid #8abdb4;padding:10px max(20px,calc((100vw - 1064px)/2));color:#123e3a}
+#session-banner[data-state="error"]{background:#fff0e9;color:#7c2918}
+#session-banner a{color:inherit;margin-left:12px}
+#session-banner[data-state="busy"] strong::before{content:"";display:inline-block;width:.7em;height:.7em;border:2px solid #7eb5ab;border-top-color:#155f53;border-radius:50%;margin-right:.55em;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#session-banner strong::before{animation:none!important}}
+#progress-section{scroll-margin-top:4rem}
+#live-screen{margin:14px 0} #live-screen img{display:block;max-width:100%;max-height:320px;margin:.5rem 0}
+</style></head><body><header><small>LOCAL EXPLORATORY TESTER · PROOF OF CONCEPT</small><h1>Explore with a purpose.</h1><p>Turn a specification into a test session, then review what happened.</p></header>
+<div id="session-banner" hidden><strong id="session-state" role="status"></strong><a href="#progress-section">Session details</a></div>
+<main><div class="layout"><div>
+<section class="panel"><span class="eyebrow">01 · Specification</span><h2>What should the app do?</h2><p>Paste the specification you want to explore. Remove API keys and credentials before generating test sessions. The text is saved locally with the run.</p><label for="journey-picker">Journey</label>
+<select id="journey-picker">
+  <option value="custom">New custom journey</option>
+  <optgroup label="Example journeys">
+    <option value="starred">Save and remove an article</option>
+    <option value="filter_article">Filter by category and open an article</option>
+    <option value="language">Switch language and return to English</option>
+  </optgroup>
+  <optgroup id="saved-options" label="Saved sessions"></optgroup>
+</select>
+<div id="custom-name"><label for="journey">Journey name</label><input id="journey" type="text" maxlength="120" placeholder="Name your journey"></div>
+<label for="spec">Specification</label><textarea id="spec" maxlength="30000" placeholder="Paste the app specification here…"></textarea><label for="objective">Optional focus</label><input id="objective" type="text" maxlength="1000" placeholder="For example: saving an article to read later"><div class="row"><button id="generate">Generate test sessions</button><span id="planning" class="hint"></span></div><p id="error" class="error" role="alert"></p></section>
+<section id="session-section" class="panel hidden"><span class="eyebrow">02 · Test session</span><h2>Choose what to explore</h2><p>These are model proposals. Check that the session objective is meaningful and within the supported actions before running it.</p><div id="sessions"></div><div class="row"><label><input id="record" type="checkbox" checked> Record simulator video</label></div><div class="row"><button id="run">Run session</button><button id="save-selected" class="secondary">Save session</button><span id="save-status" class="hint"></span></div></section>
+<section id="progress-section" class="panel hidden"><span class="eyebrow">03 · Session</span><h2 id="run-title">Running locally</h2><p id="run-hint">The model may take time to decide between actions.</p><figure id="live-screen" hidden><figcaption id="screen-caption"></figcaption><a id="screen-image-link" target="_blank" rel="noopener"><img id="screen-image" alt="Latest captured simulator screen"></a><a id="screen-text" target="_blank" rel="noopener">Accessibility snapshot</a></figure><div class="status" id="progress" aria-live="polite">Starting…</div><div class="row"><a class="button hidden" id="report">Review session</a></div></section>
+<section id="saved-section" class="panel"><span class="eyebrow">Saved sessions</span><h2>Your saved sessions</h2><p>Saved locally with their specification. Open one to edit it or run it again.</p><div id="saved-list" class="hint">Loading…</div><div id="saved-editor" class="hidden"><h3>Saved session</h3><label for="saved-title">Session title</label><input id="saved-title" type="text" maxlength="500"><label for="saved-objective">Exploration objective</label><textarea id="saved-objective" maxlength="500" style="min-height:90px"></textarea><label for="saved-evidence">Evidence to look for</label><textarea id="saved-evidence" maxlength="500" style="min-height:90px"></textarea><label for="saved-focus">Optional focus</label><input id="saved-focus" type="text" maxlength="1000"><label for="saved-spec">Associated specification</label><textarea id="saved-spec" maxlength="30000"></textarea><p class="hint">Remove API keys and credentials before saving. The saved session retains its original supported journey and action limits.</p><div class="row"><label><input id="saved-record" type="checkbox" checked> Record simulator video</label></div><div class="row"><button id="save-edit" class="secondary">Save session</button><button id="run-saved">Run session</button><span id="edit-status" class="hint" aria-live="polite"></span></div></div></section>
+</div><aside><section class="panel"><span class="eyebrow">Model configuration</span><h3>Models for this session</h3><p>Cloud roles send text to the selected provider. Screenshots and recordings stay on the runner host.</p>
+<div id="role-models"></div><p id="model-status" class="hint" role="status">Loading configuration…</p></section><section class="panel"><span class="eyebrow">Current coverage</span><h3>A focused first slice</h3><p class="notice">You can explore saving articles, filtering by category and opening an article, or switching the feed language and returning to English.</p><p class="warning">One category selection and one article opening are allowed in the filter journey. Language checks cover visible headlines in the two captured feeds. Search, restart and request timing are outside current coverage. Review proposed sessions before running.</p><p>Target: <strong>iOS simulator</strong><br>Inference: <strong>selected providers</strong></p></section><section class="panel"><span class="eyebrow">Library</span><h3>Saved sessions</h3><p>Reopen, edit and run a saved session.</p><a class="side-link" href="#saved-section">Open saved sessions →</a></section><section class="panel"><span class="eyebrow">Review</span><h3>Previous runs</h3><p>See the session objective, model assessments, screenshots and video.</p><a class="side-link" href="/runs/index.html">Browse previous runs →</a></section><section class="panel"><h3>Human review matters</h3><p>Model assessments are tentative. Inspect the cited evidence before calling an observation a defect.</p></section></aside></div></main>
+<script>
+const $=id=>document.getElementById(id); let planId=null, savedId=null, inputVersion=0;
+async function api(path,data){let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});let v=await r.json();if(!r.ok)throw Error(v.error||'Request failed');return v}
+const examples = {
+    starred: 'Save an unstarred headline. Verify that the same article appears in Starred, then remove it and verify it disappears.',
+    filter_article: 'Start on Headlines with World selected. Choose a different category, check the updated feed, and open one resulting article. Verify the article title or URL in Safari.',
+    language: 'Start on Headlines with EN selected. Switch to a non-English language and check each visible headline. Switch back to EN and check each visible headline again.'
+};
+const drafts = new Map();
+let activeJourney = 'custom';
+let activeScenario = null;
+let selectionVersion = 0;
+
+function invalidatePlan() {
+    inputVersion++;
+    planId = null;
+    $('session-section').classList.add('hidden');
+    $('save-status').textContent = '';
+    $('error').textContent = '';
+}
+
+function fillJourney(name, spec, focus, scenario) {
+    $('journey').value = name;
+    $('spec').value = spec;
+    $('objective').value = focus;
+    activeScenario = scenario;
+}
+
+for (const id of ['spec', 'objective', 'journey']) {
+    $(id).addEventListener('input', () => {
+        invalidatePlan();
+        drafts.set(activeJourney, {name:$('journey').value, spec:$('spec').value,
+            focus:$('objective').value, scenario:activeScenario});
+    });
+}
+
+async function selectJourney() {
+    const picker = $('journey-picker');
+    const key = picker.value;
+    const version = ++selectionVersion;
+    activeJourney = key;
+    invalidatePlan();
+    $('custom-name').hidden = key !== 'custom';
+    $('spec').disabled = false;
+    $('objective').disabled = false;
+    const draft = drafts.get(key);
+    if (draft) {
+        fillJourney(draft.name, draft.spec, draft.focus, draft.scenario);
+    } else if (key === 'custom') {
+        fillJourney('', '', '', null);
+    } else if (Object.hasOwn(examples, key)) {
+        fillJourney(picker.selectedOptions[0].text, examples[key], '', key);
+    } else {
+        fillJourney('', '', '', null);
+        $('spec').disabled = true;
+        $('objective').disabled = true;
+        try {
+            const response = await fetch('/api/sessions/' + encodeURIComponent(key));
+            if (!response.ok) throw Error('Could not load the saved specification. Select the saved session again to retry.');
+            const saved = await response.json();
+            if (version === selectionVersion) {
+                fillJourney(saved.journey_name || saved.session.title, saved.spec, saved.user_objective || '', saved.scenario || 'starred');
+            }
+        } catch (error) {
+            if (version === selectionVersion) $('error').textContent = error.message;
+        } finally {
+            if (version === selectionVersion) {
+                $('spec').disabled = false;
+                $('objective').disabled = false;
+            }
+        }
+    }
+}
+$('journey-picker').addEventListener('change', selectJourney);
+$('generate').addEventListener('click',async()=>{const version=inputVersion;if($('spec').disabled)return;let spec=$('spec').value.trim();$('error').textContent='';if(!$('journey').value.trim()){$('error').textContent='Enter a journey name.';return}if(!spec){$('error').textContent='Paste a specification first.';return}$('generate').disabled=true;$('planning').textContent='Generating session proposals…';$('session-section').classList.add('hidden');try{let v=await api('/api/plan',{spec,objective:$('objective').value,...roleSelection('planner'),journey_name:$('journey').value.trim(),scenario:activeScenario});if(version!==inputVersion)return;planId=v.plan_id;let root=$('sessions');root.replaceChildren();v.sessions.forEach((c,i)=>{let label=document.createElement('label');label.className='session';let radio=document.createElement('input');radio.type='radio';radio.name='session';radio.value=i;radio.checked=i===0;let box=document.createElement('span');let title=document.createElement('strong');title.textContent=c.title;let obj=document.createElement('p');obj.textContent=c.objective;let ev=document.createElement('p');ev.className='hint';ev.textContent='Evidence: '+c.evidence;box.append(title,obj,ev);label.append(radio,box);root.append(label)});$('session-section').classList.remove('hidden')}catch(e){$('error').textContent=e.message}finally{$('generate').disabled=false;$('planning').textContent=''}});
+let runBusy = false;
+const lastJobKey = 'exploratoryTester.lastJob';
+
+function showSession(title, detail, state) {
+    const banner = $('session-banner');
+    banner.hidden = false;
+    banner.dataset.state = state;
+    $('session-state').textContent = title;
+    $('progress-section').classList.remove('hidden');
+    $('run-title').textContent = title;
+    $('run-hint').textContent = detail;
+    runBusy = state === 'busy';
+    for (const id of ['run', 'run-saved']) $(id).disabled = runBusy;
+    $('run').textContent = runBusy ? title : 'Run session';
+    $('run-saved').textContent = runBusy ? title : 'Run session';
+}
+
+function displayRunLog(lines) {
+    const log = $('progress');
+    const follow = log.scrollHeight - log.scrollTop - log.clientHeight < 12;
+    const messages = [];
+    let latest;
+    for (const line of lines) {
+        const capture = /^Screen captured: (\d{8}T\d{6}Z)\/step-(\d{2})\.png$/.exec(line);
+        if (capture) {
+            latest = capture;
+            messages.push('Screen ' + (Number(capture[2]) + 1) + ' captured.');
+        } else {
+            messages.push(line);
+        }
+    }
+    const text = messages.join('\n') || 'Waiting for the simulator runner…';
+    if (log.textContent !== text) {
+        log.textContent = text;
+        if (follow) log.scrollTop = log.scrollHeight;
+    }
+    if (latest && $('live-screen').dataset.capture !== latest[0]) {
+        const path = '/runs/' + latest[1] + '/step-' + latest[2];
+        $('screen-image').src = path + '.png';
+        $('screen-image-link').href = path + '.png';
+        $('screen-text').href = path + '.txt';
+        $('screen-caption').textContent = 'Latest capture · Screen ' + (Number(latest[2]) + 1);
+        $('live-screen').dataset.capture = latest[0];
+        $('live-screen').hidden = false;
+    }
+}
+
+async function monitorJob(id) {
+    try {
+        const response = await fetch('/api/job/' + encodeURIComponent(id), {cache:'no-store'});
+        if (response.status === 404) {
+            sessionStorage.removeItem(lastJobKey);
+            showSession('Session status unavailable', 'The server no longer has this session. Check Previous runs for its report.', 'error');
+            return;
+        }
+        if (!response.ok) throw Error('Cannot read session status.');
+        const job = await response.json();
+        displayRunLog(job.log);
+        if (job.state === 'running') {
+            const reviewing = job.log.some(line => line.startsWith('Reviewing captured'));
+            showSession(reviewing ? 'Reviewing evidence' : 'Running session',
+                        job.log.at(-1) || 'The simulator session has started.', 'busy');
+            setTimeout(() => monitorJob(id), 1500);
+            return;
+        }
+        const failed = job.state !== 'complete';
+        const reason = job.log.find(line => /^(Session stopped:|Run failed:|Separate review failed:)/.test(line));
+        showSession(failed ? 'Session stopped' : 'Session complete',
+                    reason || (failed ? 'See the session log below.' : 'The session report is ready.'), failed ? 'error' : 'done');
+        if (job.report) {
+            $('report').href = job.report;
+            $('report').classList.remove('hidden');
+        }
+    } catch (error) {
+        showSession('Reconnecting to session', 'Checking the same session again in three seconds.', 'busy');
+        setTimeout(() => monitorJob(id), 3000);
+    }
+}
+
+async function startRun(prepare) {
+    if (runBusy) return;
+    showSession('Starting session', 'Preparing the selected session for the simulator.', 'busy');
+    $('progress').textContent = 'Submitting run request…';
+    $('live-screen').hidden = true;
+    delete $('live-screen').dataset.capture;
+    $('report').classList.add('hidden');
+    try {
+        const config = await prepare();
+        const job = await api('/api/run', {...config, ...roleSelection('explorer'), ...roleSelection('review')});
+        sessionStorage.setItem(lastJobKey, job.job_id);
+        await monitorJob(job.job_id);
+    } catch (error) {
+        showSession('Could not start session', error.message, 'error');
+        $('progress').textContent = error.message;
+    }
+}
+
+$('run').addEventListener('click', () => startRun(() => {
+    const choice = document.querySelector('input[name=session]:checked');
+    if (!planId || !choice) throw Error('Generate and select a test session first.');
+    return {plan_id:planId, index:Number(choice.value), record:$('record').checked};
+}));
+
+async function refreshSaved(){try{let r=await fetch('/api/sessions');let v=await r.json();const selected = $('journey-picker').value;
+const savedOptions = v.sessions.map(c => new Option(c.journey_name && c.journey_name !== c.title ? c.journey_name+' · '+c.title : c.title, c.id));
+$('saved-options').replaceChildren(...savedOptions);
+$('journey-picker').value = selected;
+let root=$('saved-list');root.replaceChildren();if(!v.sessions.length){root.textContent='No saved sessions yet. Generate one above and select “Save session”.';return}v.sessions.forEach(c=>{let item=document.createElement('div');item.className='session';let box=document.createElement('div');let title=document.createElement('strong');title.textContent=c.journey_name ? c.journey_name+' · '+c.title : c.title;
+let obj=document.createElement('p');obj.textContent=c.objective;let btn=document.createElement('button');btn.className='secondary';btn.textContent='Open and edit';btn.addEventListener('click',()=>openSaved(c.id));box.append(title,obj,btn);item.append(box);root.append(item)})}catch(e){$('saved-list').textContent='Could not load saved sessions: '+e.message}}
+async function openSaved(id){try{let r=await fetch('/api/sessions/'+encodeURIComponent(id));let v=await r.json();if(!r.ok)throw Error(v.error);savedId=v.id;$('saved-title').value=v.session.title;$('saved-objective').value=v.session.objective;$('saved-evidence').value=v.session.evidence;$('saved-focus').value=v.user_objective||'';$('saved-spec').value=v.spec;$('edit-status').textContent='';$('saved-editor').classList.remove('hidden');$('saved-editor').scrollIntoView({behavior:'smooth'})}catch(e){$('edit-status').textContent=e.message}}
+$('save-selected').addEventListener('click',async()=>{let choice=document.querySelector('input[name=session]:checked');if(!planId||!choice)return;try{let v=await api('/api/sessions/save',{plan_id:planId,index:Number(choice.value)});$('save-status').textContent='Saved session';await refreshSaved();await openSaved(v.id)}catch(e){$('error').textContent=e.message}});
+async function saveEdit(){let v=await api('/api/sessions/save',{id:savedId,spec:$('saved-spec').value,user_objective:$('saved-focus').value,session:{title:$('saved-title').value,objective:$('saved-objective').value,evidence:$('saved-evidence').value}});$('edit-status').textContent='Saved session';
+if (activeJourney===savedId && !drafts.has(savedId)) {
+    invalidatePlan();
+    fillJourney(v.journey_name || v.session.title, v.spec, v.user_objective || '', v.scenario || 'starred');
+}
+await refreshSaved();return v}
+$('save-edit').addEventListener('click',async()=>{try{await saveEdit()}catch(e){$('edit-status').textContent=e.message}});
+$('run-saved').addEventListener('click', () => startRun(async () => {
+    const saved = await saveEdit();
+    const plan = await api('/api/sessions/activate', {id:saved.id});
+    return {plan_id:plan.plan_id, index:0, record:$('saved-record').checked};
+}));
+
+const previousJob = sessionStorage.getItem(lastJobKey);
+if (previousJob) {
+    showSession('Checking last session', 'Loading the latest status from the simulator runner.', 'busy');
+    monitorJob(previousJob);
+}
+
+function roleSelection(role) {
+    const provider = $(role+'-provider')?.value;
+    const model = $(role+'-model')?.value;
+    if (!provider || !model) throw Error('Choose a provider and model for the '+role+' role.');
+    return {[role+'_provider']:provider, [role+'_model']:model};
+}
+
+async function loadModels() {
+    try {
+        const response = await fetch('/api/providers');
+        if (!response.ok) throw Error('Could not load provider configuration.');
+        const catalog = await response.json();
+        const names = {openai:'OpenAI', claude:'Claude', gemini:'Gemini', ollama:'Ollama'};
+        const preferred = Object.keys(names).find(id => catalog[id].configured) || 'openai';
+        const roles = {planner:'Session planner', explorer:'Explorer', review:'Evidence reviewer'};
+        for (const [role, label] of Object.entries(roles)) {
+            const group = document.createElement('fieldset');
+            const legend = document.createElement('legend');
+            legend.textContent = label;
+            group.append(legend);
+            function addSelect(kind, caption) {
+                const select = document.createElement('select');
+                select.id = role+'-'+kind;
+                const title = document.createElement('label');
+                title.htmlFor = select.id;
+                title.textContent = caption;
+                group.append(title, select);
+                return select;
+            }
+            const provider = addSelect('provider','Provider');
+            const model = addSelect('model','Model');
+            const hint = document.createElement('p');
+            hint.className = 'hint';
+            group.append(hint);
+            $('role-models').append(group);
+            for (const [id, name] of Object.entries(names)) provider.add(new Option(name,id));
+            provider.value = preferred;
+            async function updateModels() {
+                const selected = provider.value;
+                model.replaceChildren();
+                if (role === 'planner') invalidatePlan();
+                if (selected === 'ollama') {
+                    hint.textContent = 'Looking for installed Ollama models…';
+                    try {
+                        const res = await fetch('/api/models');
+                        const data = await res.json();
+                        if (provider.value !== selected) return;
+                        if (!res.ok) throw Error(data.error);
+                        for (const tag of data.models) model.add(new Option(tag,tag));
+                        if (data.models.includes(catalog.ollama.model)) model.value = catalog.ollama.model;
+                        hint.textContent = data.models.length ? 'Installed on the runner host.' : 'Install a local model or choose a cloud provider.';
+                    } catch (error) {
+                        if (provider.value === selected) hint.textContent = error.message;
+                    }
+                } else {
+                    const info = catalog[selected];
+                    model.add(new Option(info.model,info.model));
+                    hint.textContent = 'Configured model ID. '+info.key_variable+
+                        (info.configured ? ' is set on the runner host.' : ' is missing on the runner host.');
+                }
+            }
+            provider.addEventListener('change',updateModels);
+            if (role === 'planner') model.addEventListener('change',invalidatePlan);
+            updateModels();
+        }
+        $('model-status').textContent = 'Cloud keys come from the server environment. Generating proposals or running a session uses the selected models.';
+    } catch (error) {
+        $('model-status').textContent = error.message;
+    }
+}
+loadModels();refreshSaved();
+</script></body></html>

@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "started": "2026-12-20T05:33:15.501654+00:00",
+    "model": "gemma4:31b",
+    "provider": "ollama",
+    "review_provider": "gemini",
+    "bundle": "com.uptick.newsreader.NewsReader",
+    "spec": "Select the Science category, open one headline, and check whether the browser shows the selected article.",
+    "status": "model finished",
+    "review_model": "gemini-3.6-flash",
+    "review_status": "complete",
+    "planner_model": "gemini/gemini-3.6-flash",
+    "limitations": "One category selection and one article handoff at most. No search, language filters, restart persistence, request timing, or exhaustive coverage.",
+    "scenario": "filter_article",
+    "journey_name": "Filter by category and open an article",
+    "session": {
+      "title": "Filter headlines by Science category and verify article opening in Safari",
+      "objective": "Select the Science category from available categories, choose a visible headline, tap to open it, and confirm Safari opens displaying the article content.",
+      "evidence": "Category selection state, headline list under Science, Safari browser open state showing matching article URL/content."
+    },
+    "video_status": "recorded",
+    "review": {
+      "status": "complete",
+      "model": "gemini-3.6-flash",
+      "provider": "gemini",
+      "evidence_scope": "Accessibility snapshots and recorded actions only; no screenshots or video were sent to reviewer.",
+      "summary": "The session successfully selected the Science category, tapped a headline, and verified that Safari opened showing the corresponding article content.",
+      "assessments": [
+        {
+          "expectation": "Select the Science category from the available category filters.",
+          "observed": "The Science option was selected, updating the category filter state to Science.",
+          "verdict": "supported",
+          "evidence_step": 2,
+          "evidence_quote": "StaticText \"Science\"",
+          "citation_verified": true,
+          "rationale": "The filter state updated to Science and loaded Science category headlines."
+        },
+        {
+          "expectation": "Open a visible headline under the Science category.",
+          "observed": "User tapped the headline regarding superconductivity near 0°C.",
+          "verdict": "supported",
+          "evidence_step": 2,
+          "evidence_quote": "Scientists Reproduce Superconductivity Near 0°C",
+          "citation_verified": true,
+          "rationale": "Tapping the headline initiated browser handoff to open the article."
+        },
+        {
+          "expectation": "Confirm Safari opens displaying the matching article content.",
+          "observed": "Safari loaded in the foreground with content matching the selected headline.",
+          "verdict": "supported",
+          "evidence_step": 3,
+          "evidence_quote": "Scientists Reproduce Superconductivity Near 0°C",
+          "citation_verified": true,
+          "rationale": "The article title visible in Safari's web view matches the selected headline."
+        }
+      ],
+      "model_response": {
+        "summary": "The session successfully selected the Science category, tapped a headline, and verified that Safari opened showing the corresponding article content.",
+        "assessments": [
+          {
+            "expectation": "Select the Science category from the available category filters.",
+            "observed": "The Science option was selected, updating the category filter state to Science.",
+            "verdict": "supported",
+            "evidence_step": 2,
+            "evidence_quote": "StaticText \"Science\"",
+            "rationale": "The filter state updated to Science and loaded Science category headlines."
+          },
+          {
+            "expectation": "Open a visible headline under the Science category.",
+            "observed": "User tapped the headline regarding superconductivity near 0°C.",
+            "verdict": "supported",
+            "evidence_step": 2,
+            "evidence_quote": "Scientists Reproduce Superconductivity Near 0°C",
+            "rationale": "Tapping the headline initiated browser handoff to open the article."
+          },
+          {
+            "expectation": "Confirm Safari opens displaying the matching article content.",
+            "observed": "Safari loaded in the foreground with content matching the selected headline.",
+            "verdict": "supported",
+            "evidence_step": 3,
+            "evidence_quote": "Scientists Reproduce Superconductivity Near 0°C",
+            "rationale": "The article title visible in Safari's web view matches the selected headline."
+          }
+        ]
+      },
+      "model_seconds": 42.3
+    }
+  },
+  "steps": [
+    {
+      "step": 0,
+      "action": "tap",
+      "ref": "@e8",
+      "reason": "Open the category filter to select Science",
+      "observation": "Currently on Headlines tab with General category selected",
+      "assessment": {
+        "expected": "Category filter menu to appear",
+        "observed": "General category button is visible",
+        "verdict": "supported",
+        "evidence": "Button \"Category, Category filter\" val=\"General\""
+      },
+      "model_response": {
+        "action": "tap",
+        "ref": "@e8",
+        "reason": "Open the category filter to select Science",
+        "observation": "Currently on Headlines tab with General category selected",
+        "assessment": {
+          "expected": "Category filter menu to appear",
+          "observed": "General category button is visible",
+          "verdict": "supported",
+          "evidence": "Button \"Category, Category filter\" val=\"General\""
+        }
+      },
+      "model_seconds": 37.02,
+      "executed_ref": "@e9",
+      "control_type": "category_menu",
+      "execution": "tap sent; check the next observation for its effect"
+    },
+    {
+      "step": 1,
+      "action": "tap",
+      "ref": "@e18",
+      "reason": "Select the Science category as per specification",
+      "observation": "Category filter menu is open, Science button is visible",
+      "assessment": {
+        "expected": "Science category to be selected",
+        "observed": "Button \"Science\" is visible",
+        "verdict": "supported",
+        "evidence": "Button \"Science\" (112,530 250x42)"
+      },
+      "model_response": {
+        "action": "tap",
+        "ref": "@e18",
+        "reason": "Select the Science category as per specification",
+        "observation": "Category filter menu is open, Science button is visible",
+        "assessment": {
+          "expected": "Science category to be selected",
+          "observed": "Button \"Science\" is visible",
+          "verdict": "supported",
+          "evidence": "Button \"Science\" (112,530 250x42)"
+        }
+      },
+      "model_seconds": 16.47,
+      "executed_ref": "@e18",
+      "control_type": "category_choice",
+      "execution": "tap sent; check the next observation for its effect"
+    },
+    {
+      "step": 2,
+      "action": "tap",
+      "ref": "@e15",
+      "reason": "Open a science article to verify it loads in Safari",
+      "observation": "Science category is selected and articles are listed",
+      "assessment": {
+        "expected": "Article to open in Safari",
+        "observed": "Article 'Scientists Reproduce Superconductivity Near 0°C' is visible",
+        "verdict": "supported",
+        "evidence": "Button \"Scientists Reproduce Superconductivity Near 0°C, Tech Explorist, Dec 20, 2026 at...\""
+      },
+      "model_response": {
+        "action": "tap",
+        "ref": "@e15",
+        "reason": "Open a science article to verify it loads in Safari",
+        "observation": "Science category is selected and articles are listed",
+        "assessment": {
+          "expected": "Article to open in Safari",
+          "observed": "Article 'Scientists Reproduce Superconductivity Near 0°C' is visible",
+          "verdict": "supported",
+          "evidence": "Button \"Scientists Reproduce Superconductivity Near 0°C, Tech Explorist, Dec 20, 2026 at...\""
+        }
+      },
+      "model_seconds": 29.53,
+      "executed_ref": "@e15",
+      "control_type": "article",
+      "browser_handoff": "session: com.apple.mobilesafari (foreground)",
+      "execution": "tap sent; check the next observation for its effect"
+    },
+    {
+      "step": 3,
+      "action": "finish",
+      "ref": "",
+      "reason": "The Science category was selected, a headline was tapped, and Safari is now foreground showing the article 'Scientists confirm superconductivity near 0°C using a more reliable method'.",
+      "observation": "Safari is open and displaying the expected article content from Tech Explorist.",
+      "assessment": {
+        "expected": "Safari to open and display the selected science article",
+        "observed": "WebView shows 'Scientists confirm superconductivity near 0°C using a more reliable method'",
+        "verdict": "supported",
+        "evidence": "StaticText \"Scientists confirm superconductivity near 0°C using a more reliable method\" val=\"Scientists confirm superconductivity near 0°C using a more r...\" (20,138 353x134)"
+      },
+      "model_response": {
+        "action": "finish",
+        "reason": "The Science category was selected, a headline was tapped, and Safari is now foreground showing the article 'Scientists confirm superconductivity near 0°C using a more reliable method'.",
+        "observation": "Safari is open and displaying the expected article content from Tech Explorist.",
+        "assessment": {
+          "expected": "Safari to open and display the selected science article",
+          "observed": "WebView shows 'Scientists confirm superconductivity near 0°C using a more reliable method'",
+          "verdict": "supported",
+          "evidence": "StaticText \"Scientists confirm superconductivity near 0°C using a more reliable method\" val=\"Scientists confirm superconductivity near 0°C using a more r...\" (20,138 353x134)"
+        }
+      },
+      "model_seconds": 116.32
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "journey_name": "",
+  "id": "6584a6addba54c0bbeba1783278064ea",
+  "created": "2026-12-18T04:16:07.355656+00:00",
+  "updated": "2026-12-19T03:58:44.459012+00:00",
+  "spec": "News Reader shows top headlines from GNews. Categories and languages filter results, defaulting to world and en. Search requires three characters and requests are debounced 300 ms. A star button indicates and saves an article in a local list; saved items persist after restart. Tapping an article opens its URL in a browser.",
+  "user_objective": "",
+  "session": {
+    "title": "Save and Remove Article Flow",
+    "objective": "Verify that a user can successfully star an article from the Headlines tab and then remove it by unstarred via the Starred tab.",
+    "evidence": "Accessibility snapshots showing the star icon state change and screenshots confirming the article appears in the Starred tab after starring and disappears after unstarring."
+  },
+  "planner_model": "not recorded",
+  "scenario": "starred"
+}

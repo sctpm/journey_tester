@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "started": "2026-12-20T06:05:30.927248+00:00",
+    "model": "gemma4:31b",
+    "provider": "ollama",
+    "review_provider": "ollama",
+    "bundle": "com.uptick.newsreader.NewsReader",
+    "spec": "Save an unstarred headline. Verify that the same article appears in Starred, then remove it and verify it disappears.",
+    "status": "model finished",
+    "review_model": "inkling-2-mini:latest",
+    "review_status": "complete",
+    "planner_model": "ollama/qwen3.8:27b",
+    "limitations": "Tabs and star controls only; no restart, search, filters or request timing checks.",
+    "scenario": "starred",
+    "journey_name": "Save and remove an article",
+    "session": {
+      "title": "Star an Unstarred Headline",
+      "objective": "Navigate to the Headlines tab, identify an unstarred article, and star it to save it.",
+      "evidence": "The article's star icon changes to a filled state, indicating it has been successfully starred."
+    },
+    "video_status": "recorded",
+    "review": {
+      "status": "complete",
+      "model": "inkling-2-mini:latest",
+      "provider": "ollama",
+      "evidence_scope": "Accessibility snapshots and recorded actions only; no screenshots or video were sent to reviewer.",
+      "summary": "The session stars an unstarred headline, confirms it appears in Starred, then unstars it and confirms it disappears. The full save/remove flow is visually supported by the snapshots.",
+      "assessments": [
+        {
+          "expectation": "Star an unstarred headline",
+          "observed": "Step 0 star button \"Star article\" becomes \"Unstar article\" with star.fill in step 1.",
+          "verdict": "supported",
+          "evidence_step": 1,
+          "evidence_quote": "@e20 Button \"Unstar article\" id=star.fill (360,293 24x23) [selected]",
+          "citation_verified": true,
+          "rationale": "The tapped star icon changes to filled/unstar state, matching the expected starred evidence."
+        },
+        {
+          "expectation": "Same article appears in Starred",
+          "observed": "Step 2 Starred tab lists \"President Condemns Enemies’ Crimes...\" with an Unstar button.",
+          "verdict": "supported",
+          "evidence_step": 2,
+          "evidence_quote": "@e27 Button \"President Condemns Enemies’ Crimes, Its Attempts to Blame Iran for Insecurity, T...\"",
+          "citation_verified": true,
+          "rationale": "The same headline is visible in the Starred tab after starring."
+        },
+        {
+          "expectation": "Remove it and verify it disappears",
+          "observed": "Step 3 Starred tab no longer lists the President Condemns headline; only three other articles remain.",
+          "verdict": "supported",
+          "evidence_step": 3,
+          "evidence_quote": "@e19 Cell (0,391 402x112)",
+          "citation_verified": true,
+          "rationale": "The previously starred article is absent from the Starred list after the unstar tap."
+        }
+      ],
+      "model_response": {
+        "summary": "The session stars an unstarred headline, confirms it appears in Starred, then unstars it and confirms it disappears. The full save/remove flow is visually supported by the snapshots.",
+        "assessments": [
+          {
+            "expectation": "Star an unstarred headline",
+            "observed": "Step 0 star button \"Star article\" becomes \"Unstar article\" with star.fill in step 1.",
+            "verdict": "supported",
+            "evidence_step": 1,
+            "evidence_quote": "@e20 Button \"Unstar article\" id=star.fill (360,293 24x23) [selected]",
+            "rationale": "The tapped star icon changes to filled/unstar state, matching the expected starred evidence."
+          },
+          {
+            "expectation": "Same article appears in Starred",
+            "observed": "Step 2 Starred tab lists \"President Condemns Enemies’ Crimes...\" with an Unstar button.",
+            "verdict": "supported",
+            "evidence_step": 2,
+            "evidence_quote": "@e27 Button \"President Condemns Enemies’ Crimes, Its Attempts to Blame Iran for Insecurity, T...\"",
+            "rationale": "The same headline is visible in the Starred tab after starring."
+          },
+          {
+            "expectation": "Remove it and verify it disappears",
+            "observed": "Step 3 Starred tab no longer lists the President Condemns headline; only three other articles remain.",
+            "verdict": "supported",
+            "evidence_step": 3,
+            "evidence_quote": "@e19 Cell (0,391 402x112)",
+            "rationale": "The previously starred article is absent from the Starred list after the unstar tap."
+          }
+        ]
+      },
+      "model_seconds": 32.85
+    }
+  },
+  "steps": [
+    {
+      "step": 0,
+      "action": "tap",
+      "ref": "@e20",
+      "reason": "Identify an unstarred article in Headlines and star it to save it.",
+      "observation": "Found multiple unstarred articles in the Headlines tab. Selecting the first one.",
+      "assessment": {
+        "expected": "The article's star icon changes to a filled state.",
+        "observed": "Article 'President Condemns Enemies’ Crimes...' has a 'Star article' button.",
+        "verdict": "unverified",
+        "evidence": "@e20 Button \"Star article\" id=star (360,293 24x23)"
+      },
+      "model_response": {
+        "action": "tap",
+        "ref": "@e20",
+        "reason": "Identify an unstarred article in Headlines and star it to save it.",
+        "observation": "Found multiple unstarred articles in the Headlines tab. Selecting the first one.",
+        "assessment": {
+          "expected": "The article's star icon changes to a filled state.",
+          "observed": "Article 'President Condemns Enemies’ Crimes...' has a 'Star article' button.",
+          "verdict": "unverified",
+          "evidence": "@e20 Button \"Star article\" id=star (360,293 24x23)"
+        }
+      },
+      "model_seconds": 32.87,
+      "executed_ref": "@e20",
+      "control_type": "allowed control",
+      "execution": "tap sent; check the next observation for its effect"
+    },
+    {
+      "step": 1,
+      "action": "tap",
+      "ref": "@e62",
+      "reason": "Verify that the starred article 'President Condemns Enemies’ Crimes...' appears in the Starred tab.",
+      "observation": "The article 'President Condemns Enemies’ Crimes...' now has an 'Unstar article' button, indicating it was successfully starred.",
+      "assessment": {
+        "expected": "The article's star icon changes to a filled state.",
+        "observed": "Button 'Unstar article' id=star.fill is present for the article.",
+        "verdict": "supported",
+        "evidence": "@e20 Button \"Unstar article\" id=star.fill (360,293 24x23)"
+      },
+      "model_response": {
+        "action": "tap",
+        "ref": "@e62",
+        "reason": "Verify that the starred article 'President Condemns Enemies’ Crimes...' appears in the Starred tab.",
+        "observation": "The article 'President Condemns Enemies’ Crimes...' now has an 'Unstar article' button, indicating it was successfully starred.",
+        "assessment": {
+          "expected": "The article's star icon changes to a filled state.",
+          "observed": "Button 'Unstar article' id=star.fill is present for the article.",
+          "verdict": "supported",
+          "evidence": "@e20 Button \"Unstar article\" id=star.fill (360,293 24x23)"
+        }
+      },
+      "model_seconds": 30.06,
+      "executed_ref": "@e62",
+      "control_type": "allowed control",
+      "execution": "tap sent; check the next observation for its effect"
+    },
+    {
+      "step": 2,
+      "action": "tap",
+      "ref": "@e32",
+      "reason": "Remove the starred article 'President Condemns Enemies’ Crimes...' to verify it disappears from the Starred tab.",
+      "observation": "The article 'President Condemns Enemies’ Crimes...' is present in the Starred tab with an 'Unstar article' button.",
+      "assessment": {
+        "expected": "The article 'President Condemns Enemies’ Crimes...' appears in the Starred tab.",
+        "observed": "Article 'President Condemns Enemies’ Crimes...' is visible at @e27 with Unstar button @e32.",
+        "verdict": "supported",
+        "evidence": "@e29 StaticText \"President Condemns Enemies’ Crimes, Its Attempts to Blame Iran for Insecurity\""
+      },
+      "model_response": {
+        "action": "tap",
+        "ref": "@e32",
+        "reason": "Remove the starred article 'President Condemns Enemies’ Crimes...' to verify it disappears from the Starred tab.",
+        "observation": "The article 'President Condemns Enemies’ Crimes...' is present in the Starred tab with an 'Unstar article' button.",
+        "assessment": {
+          "expected": "The article 'President Condemns Enemies’ Crimes...' appears in the Starred tab.",
+          "observed": "Article 'President Condemns Enemies’ Crimes...' is visible at @e27 with Unstar button @e32.",
+          "verdict": "supported",
+          "evidence": "@e29 StaticText \"President Condemns Enemies’ Crimes, Its Attempts to Blame Iran for Insecurity\""
+        }
+      },
+      "model_seconds": 25.45,
+      "executed_ref": "@e32",
+      "control_type": "allowed control",
+      "execution": "tap sent; check the next observation for its effect"
+    },
+    {
+      "step": 3,
+      "action": "finish",
+      "ref": "",
+      "reason": "The article 'President Condemns Enemies’ Crimes...' is no longer visible in the Starred tab, confirming it was successfully removed.",
+      "observation": "The Starred tab now contains other articles, but the previously starred article 'President Condemns Enemies’ Crimes...' is absent.",
+      "assessment": {
+        "expected": "The article 'President Condemns Enemies’ Crimes...' disappears from the Starred tab.",
+        "observed": "Article 'President Condemns Enemies’ Crimes...' is not present in the current snapshot of the Starred tab.",
+        "verdict": "supported",
+        "evidence": "Snapshot shows articles @e6, @e13, @e20; 'President Condemns Enemies’ Crimes...' is missing."
+      },
+      "model_response": {
+        "action": "finish",
+        "ref": "",
+        "reason": "The article 'President Condemns Enemies’ Crimes...' is no longer visible in the Starred tab, confirming it was successfully removed.",
+        "observation": "The Starred tab now contains other articles, but the previously starred article 'President Condemns Enemies’ Crimes...' is absent.",
+        "assessment": {
+          "expected": "The article 'President Condemns Enemies’ Crimes...' disappears from the Starred tab.",
+          "observed": "Article 'President Condemns Enemies’ Crimes...' is not present in the current snapshot of the Starred tab.",
+          "verdict": "supported",
+          "evidence": "Snapshot shows articles @e6, @e13, @e20; 'President Condemns Enemies’ Crimes...' is missing."
+        }
+      },
+      "model_seconds": 29.4
+    }
+  ]
+}

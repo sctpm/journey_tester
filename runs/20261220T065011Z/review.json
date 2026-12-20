@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "model": "inkling-2-mini:latest",
+  "provider": "ollama",
+  "evidence_scope": "Accessibility snapshots and recorded actions only; no screenshots or video were sent to reviewer.",
+  "summary": "Session switched from World to Business, showed a changed feed, and opened a Business article in Safari; article title is visible but URL is not shown.",
+  "assessments": [
+    {
+      "expectation": "Start on Headlines with World selected",
+      "observed": "Headlines tab shows Category filter val=\"World\" and feed with World-like headlines.",
+      "verdict": "supported",
+      "evidence_step": 0,
+      "evidence_quote": "Button \"Category, Category filter\" val=\"World\"",
+      "citation_verified": true,
+      "rationale": "Initial snapshot explicitly shows World selected on Headlines."
+    },
+    {
+      "expectation": "Choose a different category and verify updated feed",
+      "observed": "After tapping Business, filter val changes to \"Business\" and feed headlines change to UofT/Monash/SpaceX/Bank of Maharashtra items.",
+      "verdict": "supported",
+      "evidence_step": 2,
+      "evidence_quote": "Button \"Category, Category filter\" val=\"Business\"",
+      "citation_verified": true,
+      "rationale": "Category control and list contents both reflect the new Business filter."
+    },
+    {
+      "expectation": "Open one resulting article and verify title or URL in Safari",
+      "observed": "Safari foreground shows article page with focused title \"UofT tells staff to prepare to work offline if there's a cyberattack\"; no URL bar is visible.",
+      "verdict": "supported",
+      "evidence_step": 3,
+      "evidence_quote": "Other \"UofT tells staff to prepare to work offline if there's a cyberattack\" (0,0 402x3212) [focused]",
+      "citation_verified": true,
+      "rationale": "Article title is visibly rendered in Safari; URL is not shown, but title verification is satisfied."
+    }
+  ],
+  "model_response": {
+    "summary": "Session switched from World to Business, showed a changed feed, and opened a Business article in Safari; article title is visible but URL is not shown.",
+    "assessments": [
+      {
+        "expectation": "Start on Headlines with World selected",
+        "observed": "Headlines tab shows Category filter val=\"World\" and feed with World-like headlines.",
+        "verdict": "supported",
+        "evidence_step": 0,
+        "evidence_quote": "Button \"Category, Category filter\" val=\"World\"",
+        "rationale": "Initial snapshot explicitly shows World selected on Headlines."
+      },
+      {
+        "expectation": "Choose a different category and verify updated feed",
+        "observed": "After tapping Business, filter val changes to \"Business\" and feed headlines change to UofT/Monash/SpaceX/Bank of Maharashtra items.",
+        "verdict": "supported",
+        "evidence_step": 2,
+        "evidence_quote": "Button \"Category, Category filter\" val=\"Business\"",
+        "rationale": "Category control and list contents both reflect the new Business filter."
+      },
+      {
+        "expectation": "Open one resulting article and verify title or URL in Safari",
+        "observed": "Safari foreground shows article page with focused title \"UofT tells staff to prepare to work offline if there's a cyberattack\"; no URL bar is visible.",
+        "verdict": "supported",
+        "evidence_step": 3,
+        "evidence_quote": "Other \"UofT tells staff to prepare to work offline if there's a cyberattack\" (0,0 402x3212) [focused]",
+        "rationale": "Article title is visibly rendered in Safari; URL is not shown, but title verification is satisfied."
+      }
+    ]
+  },
+  "model_seconds": 40.56
+}

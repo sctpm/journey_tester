@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "model": "gemini-3.6-flash",
+  "provider": "gemini",
+  "evidence_scope": "Accessibility snapshots and recorded actions only; no screenshots or video were sent to reviewer.",
+  "summary": "The session successfully selected the Science category, tapped a headline, and verified that Safari opened showing the corresponding article content.",
+  "assessments": [
+    {
+      "expectation": "Select the Science category from the available category filters.",
+      "observed": "The Science option was selected, updating the category filter state to Science.",
+      "verdict": "supported",
+      "evidence_step": 2,
+      "evidence_quote": "StaticText \"Science\"",
+      "citation_verified": true,
+      "rationale": "The filter state updated to Science and loaded Science category headlines."
+    },
+    {
+      "expectation": "Open a visible headline under the Science category.",
+      "observed": "User tapped the headline regarding superconductivity near 0°C.",
+      "verdict": "supported",
+      "evidence_step": 2,
+      "evidence_quote": "Scientists Reproduce Superconductivity Near 0°C",
+      "citation_verified": true,
+      "rationale": "Tapping the headline initiated browser handoff to open the article."
+    },
+    {
+      "expectation": "Confirm Safari opens displaying the matching article content.",
+      "observed": "Safari loaded in the foreground with content matching the selected headline.",
+      "verdict": "supported",
+      "evidence_step": 3,
+      "evidence_quote": "Scientists Reproduce Superconductivity Near 0°C",
+      "citation_verified": true,
+      "rationale": "The article title visible in Safari's web view matches the selected headline."
+    }
+  ],
+  "model_response": {
+    "summary": "The session successfully selected the Science category, tapped a headline, and verified that Safari opened showing the corresponding article content.",
+    "assessments": [
+      {
+        "expectation": "Select the Science category from the available category filters.",
+        "observed": "The Science option was selected, updating the category filter state to Science.",
+        "verdict": "supported",
+        "evidence_step": 2,
+        "evidence_quote": "StaticText \"Science\"",
+        "rationale": "The filter state updated to Science and loaded Science category headlines."
+      },
+      {
+        "expectation": "Open a visible headline under the Science category.",
+        "observed": "User tapped the headline regarding superconductivity near 0°C.",
+        "verdict": "supported",
+        "evidence_step": 2,
+        "evidence_quote": "Scientists Reproduce Superconductivity Near 0°C",
+        "rationale": "Tapping the headline initiated browser handoff to open the article."
+      },
+      {
+        "expectation": "Confirm Safari opens displaying the matching article content.",
+        "observed": "Safari loaded in the foreground with content matching the selected headline.",
+        "verdict": "supported",
+        "evidence_step": 3,
+        "evidence_quote": "Scientists Reproduce Superconductivity Near 0°C",
+        "rationale": "The article title visible in Safari's web view matches the selected headline."
+      }
+    ]
+  },
+  "model_seconds": 42.3
+}
